@@ -1,0 +1,6 @@
+{
+  "name": "GymMane",
+  "description": "Offline-first workout tracker, interactive body map planner, 500+ animated exercises, nutrition & strength calculators PWA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
