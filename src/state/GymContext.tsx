@@ -59,7 +59,7 @@ function loadInitialState(): AppState {
 function playRestChime(soundOn: boolean) {
   if (!soundOn || typeof window === 'undefined') return;
   try {
-    const audio = new Audio('/audio/rest_over.wav');
+    const audio = new Audio(`${import.meta.env.BASE_URL}audio/rest_over.wav`);
     audio.volume = 0.7;
     audio.play().catch(() => {
       // Fallback Web Audio chime

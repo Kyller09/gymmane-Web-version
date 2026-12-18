@@ -6,7 +6,11 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
+  const rawBase = process.env.VITE_BASE_PATH || '/';
+  const basePath = `${rawBase}/`.replace(/\/+/g, '/');
+
   return {
+    base: basePath,
     plugins: [
       react(),
       tailwindcss(),
@@ -21,37 +25,37 @@ export default defineConfig(() => {
           'audio/rest_over.wav',
         ],
         manifest: {
-          id: '/',
+          id: basePath,
           name: 'GymMane',
           short_name: 'GymMane',
           description: 'Offline-first workout tracker, interactive body map planner, 500+ exercises, nutrition & strength calculators.',
           theme_color: '#0A0A0A',
           background_color: '#0A0A0A',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: basePath,
+          scope: basePath,
           orientation: 'any',
           icons: [
             {
-              src: '/icons/Icon-192.png',
+              src: `${basePath}icons/Icon-192.png`,
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/icons/Icon-512.png',
+              src: `${basePath}icons/Icon-512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/icons/Icon-maskable-192.png',
+              src: `${basePath}icons/Icon-maskable-192.png`,
               sizes: '192x192',
               type: 'image/png',
               purpose: 'maskable',
             },
             {
-              src: '/icons/Icon-maskable-512.png',
+              src: `${basePath}icons/Icon-maskable-512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -63,7 +67,7 @@ export default defineConfig(() => {
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
           runtimeCaching: [
             {
-              urlPattern: /\/art\/.*\.txt$/i,
+              urlPattern: /art\/.*\.txt$/i,
               handler: 'CacheFirst',
               options: {
                 cacheName: 'exercise-art-cache',

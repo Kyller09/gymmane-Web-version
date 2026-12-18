@@ -70,7 +70,7 @@ async function fetchArt(slug: string): Promise<ParsedArt | null> {
 
   const p = (async () => {
     try {
-      const res = await fetch(`/art/${slug}.txt`);
+      const res = await fetch(`${import.meta.env.BASE_URL}art/${slug}.txt`);
       if (!res.ok) return null;
       const text = await res.text();
       const frames = text

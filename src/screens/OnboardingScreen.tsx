@@ -35,7 +35,7 @@ export const OnboardingScreen: React.FC = () => {
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img
-              src="/icons/Icon-192.png"
+              src={`${import.meta.env.BASE_URL}icons/Icon-192.png`}
               alt="GymMane"
               className="w-11 h-11 rounded-2xl object-cover"
             />

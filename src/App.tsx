@@ -104,7 +104,7 @@ const AppShell: React.FC = () => {
           <div className="space-y-5">
             <div className="flex items-center gap-3 px-2">
               <img
-                src="/icons/Icon-192.png"
+                src={`${import.meta.env.BASE_URL}icons/Icon-192.png`}
                 alt="GymMane"
                 className="w-9 h-9 rounded-xl object-cover"
               />
@@ -189,7 +189,7 @@ const AppShell: React.FC = () => {
           className="flex items-center gap-2.5 cursor-pointer"
         >
           <img
-            src="/icons/Icon-192.png"
+            src={`${import.meta.env.BASE_URL}icons/Icon-192.png`}
             alt="GymMane"
             className="w-7 h-7 rounded-lg object-cover"
           />
